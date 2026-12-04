@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Dave's Hot Chicken menu, popular chicken options, spice levels, sides, sauces, and helpful price information for 2026.">
+  <meta name="theme-color" content="#171717">
+  <title>Dave's Hot Chicken Menu and Prices: The Complete 2026 Guide</title>
+  <style>
+    :root {
+      --ink: #202020;
+      --muted: #686868;
+      --paper: #fffdf9;
+      --cream: #f7f1e8;
+      --red: #c83b27;
+      --red-dark: #a82d1d;
+      --gold: #e8ad42;
+      --line: #eadfd1;
+      --shadow: 0 18px 50px rgba(48, 31, 20, .09);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.75;
+    }
+    a { color: var(--red-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #762015; }
+    .topbar {
+      background: #171717;
+      color: #fff;
+      border-bottom: 4px solid var(--gold);
+    }
+    .nav {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: .04em;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+    }
+    .brand span { color: var(--gold); }
+    .nav-note {
+      color: #d6d0c8;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(232,173,66,.2), transparent 28%),
+        linear-gradient(130deg, #201b18 0%, #3a211a 58%, #8f2e20 100%);
+      color: #fff;
+      padding: 76px 20px 86px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 360px; height: 360px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      right: -110px; bottom: -220px;
+      box-shadow: 0 0 0 35px rgba(255,255,255,.035), 0 0 0 70px rgba(255,255,255,.025);
+    }
+    .hero-inner { width: min(920px, 100%); margin: auto; position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #ffd98e;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--gold); }
+    h1 {
+      max-width: 850px;
+      margin: 18px 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.45rem, 6vw, 4.6rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+    .hero p { max-width: 690px; color: #f0e6dd; font-size: 1.08rem; margin: 0; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .pill {
+      border: 1px solid rgba(255,255,255,.24);
+      background: rgba(255,255,255,.08);
+      border-radius: 999px;
+      padding: 7px 13px;
+      color: #fff4e6;
+      font-size: .82rem;
+    }
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: -30px auto 70px;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 270px;
+      gap: 28px;
+      align-items: start;
+    }
+    article, .sidebar-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    article { padding: clamp(25px, 5vw, 58px); }
+    .intro {
+      font-size: 1.13rem;
+      color: #39332e;
+      border-left: 4px solid var(--gold);
+      padding: 4px 0 4px 20px;
+      margin: 0 0 34px;
+    }
+    .article-section { padding-top: 24px; margin-top: 26px; border-top: 1px solid #f0e8df; }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      letter-spacing: -.02em;
+    }
+    p { margin: 0 0 17px; }
+    .spice-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .spice-list li {
+      background: var(--cream);
+      border: 1px solid #eee1d1;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 650;
+      font-size: .94rem;
+    }
+    .spice-list li::before { content: "✦"; color: var(--red); margin-right: 9px; }
+    .sidebar { display: grid; gap: 18px; position: sticky; top: 20px; }
+    .sidebar-card { padding: 23px; }
+    .sidebar-card h3 {
+      margin: 0 0 13px;
+      font-size: .88rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .toc { margin: 0; padding: 0; list-style: none; }
+    .toc li + li { border-top: 1px solid #f0e8df; }
+    .toc a {
+      display: block;
+      padding: 9px 0;
+      color: #51483f;
+      font-size: .9rem;
+      text-decoration: none;
+    }
+    .toc a:hover { color: var(--red); }
+    .tip {
+      background: #fff7e8;
+      border-color: #f0dfbd;
+    }
+    .tip strong { color: #8e4d14; display: block; margin-bottom: 7px; }
+    .tip p { color: #655442; font-size: .9rem; margin: 0; }
+    .related-link {
+      display: block;
+      padding: 15px;
+      border-radius: 14px;
+      background: #f8f2ea;
+      text-decoration: none;
+      font-weight: 750;
+      line-height: 1.45;
+    }
+    .related-link small { display: block; margin-top: 7px; color: var(--muted); font-weight: 500; }
+    footer {
+      background: #171717;
+      color: #cfc7bf;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: .85rem;
+    }
+    footer strong { color: #fff; }
+    @media (max-width: 850px) {
+      .page { grid-template-columns: 1fr; margin-top: -24px; }
+      .sidebar { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sidebar-card:first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .nav { width: min(100% - 30px, 1120px); min-height: 62px; }
+      .nav-note { display: none; }
+      .hero { padding: 58px 18px 68px; }
+      .page { width: calc(100% - 24px); }
+      article { padding: 25px 20px; }
+      .spice-list, .sidebar { grid-template-columns: 1fr; }
+      .sidebar-card:first-child { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="https://thedaveshotchickenmenus.com/">Chicken <span>Menu Guide</span></a>
+      <div class="nav-note">Food guide · 2026 edition</div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Menu guide · 2026</div>
+      <h1>Dave's Hot Chicken Menu and Prices: The Complete 2026 Guide</h1>
+      <p>A helpful overview of popular chicken options, spice levels, sides, sauces, and what to consider before placing your order.</p>
+      <div class="hero-meta">
+        <span class="pill">Popular menu choices</span>
+        <span class="pill">Spice-level overview</span>
+        <span class="pill">Price guidance</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="page">
+    <article>
+      <p class="intro">Dave’s Hot Chicken has become a popular destination for people who enjoy crispy chicken, bold seasoning, and Nashville-style heat. Before visiting a restaurant, customers often want to explore the available meals, compare different options, and understand what they can expect to spend. This guide to the <a href="https://thedaveshotchickenmenus.com/">dave's hot chicken menu and prices</a> provides an overview of popular food choices, spice levels, sides, and other details that can help customers plan their next meal.</p>
+
+      <section class="article-section" id="introduction">
+        <h2>An Introduction to Dave's Hot Chicken</h2>
+        <p>Dave’s Hot Chicken is known for its Nashville-style hot chicken, particularly its crispy tenders and sliders. The restaurant focuses on a straightforward menu built around chicken, signature seasoning, and flavorful combinations.</p>
+        <p>Customers can choose meals according to their appetite and preferred spice level. Whether someone enjoys a mild chicken sandwich or wants an extremely spicy experience, the menu offers different choices to explore.</p>
+      </section>
+
+      <section class="article-section" id="chicken-options">
+        <h2>Popular Chicken Options</h2>
+        <p>Chicken tenders are among the most recognizable items at Dave’s Hot Chicken. They feature a crispy exterior, tender chicken inside, and seasoning that can be selected according to individual preferences. Tenders are a convenient option for customers who prefer eating chicken without bread.</p>
+        <p>Sliders are another popular choice. They combine seasoned chicken with soft buns and toppings to create a filling sandwich. Their combination of crispy chicken and soft bread makes them suitable for a quick lunch or satisfying dinner.</p>
+        <p>For customers who want a larger meal, combo options can be worth considering. These meals generally combine chicken with sides and other menu components, making them convenient for people looking for a complete dining experience.</p>
+      </section>
+
+      <section class="article-section" id="spice-levels">
+        <h2>Understanding the Spice Levels</h2>
+        <p>One of the main features that separates Dave’s Hot Chicken from many other chicken restaurants is its range of spice levels. Customers can choose seasoning based on how much heat they enjoy.</p>
+        <p>The available choices generally include:</p>
+        <ul class="spice-list">
+          <li>No Spice</li>
+          <li>Lite Mild</li>
+          <li>Mild</li>
+          <li>Medium</li>
+          <li>Hot</li>
+          <li>Extra Hot</li>
+          <li>Reaper</li>
+        </ul>
+        <p>Choosing the right spice level can make a significant difference to the overall experience. First-time visitors may want to begin with a milder option before trying hotter varieties.</p>
+      </section>
+
+      <section class="article-section" id="sides">
+        <h2>Sides and Additional Menu Choices</h2>
+        <p>A complete chicken meal often includes something to complement the main dish. Dave’s Hot Chicken offers side options that add different textures and flavors to its chicken selections.</p>
+        <p>Fries are a familiar choice for customers who enjoy a crispy side with their tenders or sliders. Kale slaw provides a refreshing contrast to spicy chicken, while other available sides can add variety to a meal.</p>
+        <p>Sauces are another important part of the dining experience. They allow customers to adjust the flavor of their chicken according to their preferences. Creamy and tangy dipping options can provide a pleasant contrast to the restaurant's spicy seasoning.</p>
+      </section>
+
+      <section class="article-section" id="prices">
+        <h2>What Should Customers Know About Prices?</h2>
+        <p>Menu prices can vary depending on the restaurant location, selected meal, portion size, and local pricing policies. Individual tenders and sliders may suit customers looking for smaller meals, while combination options can provide a more filling choice.</p>
+        <p>Before placing an order, customers should consider the number of chicken pieces, included sides, and any additional items they want. This makes it easier to compare meal options and choose something that fits their budget.</p>
+        <p>It is also worth checking the latest prices at the nearest restaurant because online menu information may not always reflect local changes.</p>
+      </section>
+
+      <section class="article-section" id="more-information">
+        <h2>Exploring More Menu Information</h2>
+        <p>Customers who want to learn more about popular dishes, available combinations, and food choices can benefit from exploring additional menu information before visiting.</p>
+        <p>For another look at the restaurant's offerings, this guide to <a href="https://daveshotchickenblog.blogspot.com/2026/11/daves-hot-chicken-menu-2026-popular.html" target="_blank" rel="noopener noreferrer">popular Dave’s Hot Chicken menu items in 2026</a> provides further information about the menu and some of the choices customers may want to consider.</p>
+        <p>Reading about the different selections can help customers understand what is available and make more confident ordering decisions.</p>
+      </section>
+
+      <section class="article-section" id="final-thoughts">
+        <h2>Final Thoughts</h2>
+        <p>Dave’s Hot Chicken offers a focused menu for people who enjoy crispy chicken, flavorful seasoning, and customizable spice levels. From tenders and sliders to fries, kale slaw, and dipping sauces, there are several ways to build a satisfying meal.</p>
+        <p>Understanding the menu, comparing available combinations, and checking local prices before ordering can make the experience easier. Whether visiting for a quick lunch or a complete dinner, taking a little time to explore the options helps customers find a meal that matches their taste and budget.</p>
+      </section>
+    </article>
+
+    <aside class="sidebar" aria-label="Article information">
+      <div class="sidebar-card">
+        <h3>In this guide</h3>
+        <ul class="toc">
+          <li><a href="#introduction">An Introduction</a></li>
+          <li><a href="#chicken-options">Popular Chicken Options</a></li>
+          <li><a href="#spice-levels">Spice Levels</a></li>
+          <li><a href="#sides">Sides and Sauces</a></li>
+          <li><a href="#prices">Price Information</a></li>
+          <li><a href="#more-information">More Menu Information</a></li>
+          <li><a href="#final-thoughts">Final Thoughts</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-card tip">
+        <strong>Helpful ordering tip</strong>
+        <p>Check the menu and prices at your local restaurant before ordering, as availability and pricing may vary by location.</p>
+      </div>
+      <div class="sidebar-card">
+        <h3>Related reading</h3>
+        <a class="related-link" href="https://daveshotchickenblog.blogspot.com/2026/11/daves-hot-chicken-menu-2026-popular.html" target="_blank" rel="noopener noreferrer">
+          Popular Dave’s Hot Chicken Menu Items
+          <small>Read the related 2026 menu guide ↗</small>
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <strong>Chicken Menu Guide</strong> · An independent food information article · 2026
+  </footer>
+</body>
+</html>
